@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --j-bg:       #0a0a0b;
+  --j-surface:  #111114;
+  --j-surface2: #18181c;
+  --j-border:   rgba(255,255,255,0.07);
+  --j-border2:  rgba(255,255,255,0.12);
+  --j-text:     #e8e8ea;
+  --j-muted:    #888894;
+  --j-dim:      #4a4a58;
+  --j-accent:   #7f77dd;
+  --j-accent2:  #a09ad8;
+  --j-glow:     rgba(127,119,221,0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--j-bg);
+  color: var(--j-text);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--j-surface2); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--j-dim); }
+
+/* Typing animation */
+@keyframes blink {
+  0%, 100% { opacity: 0.2; transform: scale(0.85); }
+  50% { opacity: 0.9; transform: scale(1); }
+}
+
+.typing-dot {
+  animation: blink 1.2s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Fade-in for messages */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.msg-appear {
+  animation: fadeSlideUp 0.3s ease forwards;
+}
